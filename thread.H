@@ -56,6 +56,10 @@ private:
 
     static int nextFreePid; /* Used to assign unique id's to threads. */
 
+    friend class Scheduler;
+    /* Allow the scheduler to access private members (esp. stack pointer)
+       so it can free zombie thread resources without exposing them publicly. */
+
     void push(unsigned long _val);
     /* Push the given value on the stack of the thread. */
 
